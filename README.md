@@ -35,11 +35,18 @@ kiwi-proxy module up tor --country de
 ```
 
 Exit countries and relays (`--country de,se`, `--node FINGERPRINT`; the Kiwi Proxy
-app has a list with Only and Never per country) are held with `StrictNodes`, so the
-exit really is one of them or the circuit fails rather than silently exiting
-elsewhere. `--never` countries are never used (`ExcludeExitNodes`), and Kiwi Proxy's
-Tor preference can block the Five, Nine or Fourteen Eyes for every Tor exit. Omit
-them all to let Tor choose. Each selection runs its own Tor; exits made with
+app has a list with Only and Never per country) are held by Tor (`ExitNodes`): the
+exit is one of them, or the circuit fails. `--never` countries are never used as the
+exit (`ExcludeExitNodes`), and Kiwi Proxy's Tor preference can block the Five, Nine
+or Fourteen Eyes for every Tor exit. Omit them all to let Tor choose.
+
+That preference can also keep the group's countries out of every position of a
+circuit, entry and middle relays too (`ExcludeNodes`). Tor then builds no circuit to
+a website through them. To reach an onion service it may still use one, because the
+service chose those relays, not you. Kiwi Proxy 0.29 has a switch to forbid that too
+(`StrictNodes`); most onion services then cannot be reached. Until 0.6.0 this module
+always wrote `StrictNodes`, which is why onion services failed with a group blocked
+for every relay. Each selection runs its own Tor; exits made with
 `--lease de` or one `--country` by earlier versions mean the same as before.
 
 ## How it fits

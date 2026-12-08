@@ -70,7 +70,7 @@ MANIFEST = ProviderManifest(
     name="tor",
     title="Tor",
     description="exit through the Tor network",
-    version="0.5.0",
+    version="0.6.0",
     socks_port=SOCKS_PORT,
     auth="isolation",
     needs_account=False,
@@ -109,6 +109,10 @@ class TorProvider(ContainerProvider):
                 env["KF_TOR_EXCLUDE_NODES"] = ",".join(
                     f"{{{cc.lower()}}}" for cc in selection.never_anywhere
                 )
+                # kiwi-proxy 0.29: also for onion services, which then mostly
+                # cannot be reached. An older kiwi-proxy cannot ask for it.
+                if getattr(selection, "never_strict", False):
+                    env["KF_TOR_STRICT_NODES"] = "1"
         else:
             # an older kiwi-proxy: one country, as a lease (before 0.4) or a country
             cc = (lease or country or "").lower()

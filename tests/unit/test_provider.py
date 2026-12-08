@@ -153,6 +153,13 @@ def test_a_selection_becomes_the_container_env(provider, ctx):
     assert provider.container_spec(ctx, selection=never_only).env == {
         "KF_TOR_EXCLUDE_EXIT_NODES": "{gb}"
     }
+    # every relay, and strict only when kiwi-proxy (0.29) asks for it
+    everywhere = SimpleNamespace(
+        only_countries=(), only_nodes=(), never_countries=("GB",), never_anywhere=("GB",)
+    )
+    assert "KF_TOR_STRICT_NODES" not in provider.container_spec(ctx, selection=everywhere).env
+    everywhere.never_strict = True
+    assert provider.container_spec(ctx, selection=everywhere).env["KF_TOR_STRICT_NODES"] == "1"
     # what an older kiwi-proxy asks for
     assert provider.container_spec(ctx, country="nl").env == {"KF_TOR_EXIT_COUNTRY": "nl"}
     assert provider.exit_selection is True

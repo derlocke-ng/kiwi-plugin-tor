@@ -20,24 +20,32 @@ mkdir -p "$DATA"
     echo "DataDirectory $DATA"
     echo "ClientOnly 1"
     echo "Log notice stdout"
-    # Where the exit may leave. Only these countries ({de}) and relays ($FP), held
-    # to (StrictNodes) rather than silently exiting elsewhere; never these
-    # countries, which win over the first list in Tor.
+    # Where the exit may leave. Only these countries ({de}) and relays ($FP);
+    # never these countries, which win over the first list in Tor. Tor holds to
+    # both lists by itself. StrictNodes is not written for them: it only
+    # concerns ExcludeNodes below, and until 0.6.0 writing it here made that
+    # list strict whenever an exit had an Only list too.
     if [ -n "${KF_TOR_EXIT_NODES:-}" ]; then
         echo "ExitNodes ${KF_TOR_EXIT_NODES}"
-        echo "StrictNodes 1"
     elif [ -n "${KF_TOR_EXIT_COUNTRY:-}" ]; then
         # an older kiwi-proxy: one country
         echo "ExitNodes {${KF_TOR_EXIT_COUNTRY}}"
-        echo "StrictNodes 1"
     fi
     if [ -n "${KF_TOR_EXCLUDE_EXIT_NODES:-}" ]; then
         echo "ExcludeExitNodes ${KF_TOR_EXCLUDE_EXIT_NODES}"
     fi
-    # never any relay of a circuit in these countries (entry, middle, exit), held to
+    # No relay of a circuit in these countries (entry, middle, exit). Tor keeps
+    # to that for the circuits it builds to websites. It may still use such a
+    # relay where it has no choice of its own: to reach an onion service, whose
+    # directory, introduction and rendezvous relays the service picked. With
+    # StrictNodes it refuses those too, and most onion services cannot be
+    # reached (with the Fourteen Eyes excluded: 1 of 5 tried, against 4 of 5
+    # without). So strict only when asked for.
     if [ -n "${KF_TOR_EXCLUDE_NODES:-}" ]; then
         echo "ExcludeNodes ${KF_TOR_EXCLUDE_NODES}"
-        echo "StrictNodes 1"
+        if [ "${KF_TOR_STRICT_NODES:-0}" = 1 ]; then
+            echo "StrictNodes 1"
+        fi
     fi
     # Tor's monitor (nyx, `kiwi-proxy nyx EXIT`) inside this container only: the
     # control port listens on the container's own loopback, with a cookie.
