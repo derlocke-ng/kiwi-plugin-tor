@@ -6,7 +6,7 @@ latest tag matching `^v?[0-9]+(\.[0-9]+){0,3}$`.
 
 ## [Unreleased]
 
-## [0.6.0] - unreleased
+## [0.6.0] - 2026-12-09
 
 ### Fixed
 - **Onion services with countries blocked for every relay.** With Kiwi Proxy's
