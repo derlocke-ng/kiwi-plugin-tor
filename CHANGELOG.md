@@ -6,6 +6,21 @@ latest tag matching `^v?[0-9]+(\.[0-9]+){0,3}$`.
 
 ## [Unreleased]
 
+## [0.6.0] - unreleased
+
+### Fixed
+- **Onion services with countries blocked for every relay.** With Kiwi Proxy's
+  "Also as entry and middle relays" on, this module wrote `StrictNodes 1`, and Tor
+  then refused the blocked countries' relays for onion services too: their
+  directory, introduction and rendezvous relays, which the service picks. Measured
+  with the Fourteen Eyes blocked: 1 of 5 onion services reachable with it, 4 of 5
+  without, websites in both. `StrictNodes` is now written only when Kiwi Proxy asks
+  for it (0.29, "Also for onion services"). Tor still builds no circuit to a
+  website through the blocked countries.
+- An exit with an Only list no longer gets `StrictNodes` either. Tor holds to
+  `ExitNodes` by itself (8 of 8 exits in the chosen country, with and without);
+  the line only made a blocked group strict as a side effect.
+
 ## [0.5.0] - 2026-11-11
 
 ### Added
