@@ -12,6 +12,10 @@ exits on Tor do not share a circuit.
 
 Free; no account.
 
+> [!NOTE]
+> Made with the help of AI (Anthropic's Claude, GitHub Copilot) and tested before every release.
+> Mistakes can still happen: please [tell us](https://github.com/derlocke-ng/kiwi-plugin-tor/issues).
+
 ## Install
 
 ```sh
