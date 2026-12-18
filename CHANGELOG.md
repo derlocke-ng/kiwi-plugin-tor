@@ -6,6 +6,10 @@ latest tag matching `^v?[0-9]+(\.[0-9]+){0,3}$`.
 
 ## [Unreleased]
 
+- **Tor offers itself as a free exit** (`free_sources`, kiwi-proxy 0.31+):
+  someone with no exit is offered "Tor (free)" in Kiwi Proxy's setup and empty
+  window, and in Kiwi Fox's first start, with a (?) saying what Tor is.
+
 ## [0.6.1] - 2026-12-18
 
 - The Tor image is based on Alpine 3.25. Alpine 3.20 is supported only on request

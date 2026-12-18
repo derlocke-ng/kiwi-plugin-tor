@@ -129,6 +129,22 @@ class TorProvider(ContainerProvider):
             labels={"kiwi-proxy.module": self.name, "kiwi-proxy.role": "provider"},
         )
 
+    def free_sources(self, ctx):  # noqa: ARG002
+        """Tor needs no account: offered to someone with no exit yet (Kiwi Proxy's
+        setup and empty window, Kiwi Fox's first start)."""
+        from kiwi_proxy.models import Lease
+
+        return [Lease(id="tor", label="Tor (free)", detail="any country, Tor picks the relay")]
+
+    def source_help(self, ctx, source):  # noqa: ARG002
+        if source != "tor":
+            return None
+        return (
+            "Tor is free and run by volunteers: your traffic goes through three relays, "
+            "and the site sees only the last one. Slower than a VPN; some sites block "
+            "Tor's exits."
+        )
+
     def leases(self, ctx, *, country=None):
         # The country is the whole choice: Tor picks the relay. (Exits made with
         # `--lease de` by earlier versions still work: container_spec reads either.)

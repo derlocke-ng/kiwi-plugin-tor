@@ -163,3 +163,10 @@ def test_a_selection_becomes_the_container_env(provider, ctx):
     # what an older kiwi-proxy asks for
     assert provider.container_spec(ctx, country="nl").env == {"KF_TOR_EXIT_COUNTRY": "nl"}
     assert provider.exit_selection is True
+
+
+def test_tor_offers_itself_as_a_free_exit(provider, ctx):
+    found = provider.free_sources(ctx)
+    assert [(s.id, s.label) for s in found] == [("tor", "Tor (free)")]
+    assert "volunteers" in provider.source_help(ctx, "tor")
+    assert provider.source_help(ctx, "other") is None
