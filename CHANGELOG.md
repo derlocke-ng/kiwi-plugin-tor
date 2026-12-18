@@ -6,6 +6,8 @@ latest tag matching `^v?[0-9]+(\.[0-9]+){0,3}$`.
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-18
+
 - The image is built and tested on 64-bit ARM in CI as well.
 
 - **Tor offers itself as a free exit** (`free_sources`, kiwi-proxy 0.31+):
