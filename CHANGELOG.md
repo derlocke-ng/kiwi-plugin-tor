@@ -6,6 +6,10 @@ latest tag matching `^v?[0-9]+(\.[0-9]+){0,3}$`.
 
 ## [Unreleased]
 
+- The Tor image is based on Alpine 3.25. Alpine 3.20 is supported only on request
+  since 1 April 2026.
+- Tor still runs as its own unprivileged user.
+
 ## [0.6.0] - 2026-12-09
 
 ### Fixed
