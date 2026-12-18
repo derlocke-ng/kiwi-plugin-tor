@@ -6,6 +6,8 @@ latest tag matching `^v?[0-9]+(\.[0-9]+){0,3}$`.
 
 ## [Unreleased]
 
+- The image is built and tested on 64-bit ARM in CI as well.
+
 - **Tor offers itself as a free exit** (`free_sources`, kiwi-proxy 0.31+):
   someone with no exit is offered "Tor (free)" in Kiwi Proxy's setup and empty
   window, and in Kiwi Fox's first start, with a (?) saying what Tor is.
